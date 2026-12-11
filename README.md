@@ -1,16 +1,44 @@
-## Hi there 👋
+<h1 align="center">Hi, I'm Mohamed Naja 👋</h1>
+<h3 align="center">Software Engineer · Cloud & Distributed Systems · Payments</h3>
 
-<!--
-**Mednj/Mednj** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+  <a href="https://www.mohamednaja.com/"><img src="https://img.shields.io/badge/Portfolio-mohamednaja.com-111827?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"/></a>
+  <a href="https://www.linkedin.com/in/mohamed-naja"><img src="https://img.shields.io/badge/LinkedIn-mohamed--naja-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <img src="https://img.shields.io/badge/Based_in-Lyon,_France-374151?style=for-the-badge" alt="Lyon, France"/>
+</p>
 
-Here are some ideas to get you started:
+I build the quiet infrastructure behind payments: **Java services, Kafka pipelines and transactional systems that have to work every time.**
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+For two years at **HPS** (publisher of the **PowerCARD** payment platform), I delivered client programmes for **4 banks across 5 countries**, where reliability, traceability and transaction correctness are non-negotiable. I care about the parts of a system you only notice when something breaks: service contracts, safe migrations, observability, and being able to explain exactly what happened to a transaction.
+
+---
+
+### 💳 Experience highlights
+
+- **HSBC UK** · Real-time transaction pipeline publishing Visa and PowerCARD transactions to bank monitoring (**3,000 TPS, 5,000 concurrent users**), with Spring Cloud Stream producers secured by SASL/Kerberos.
+- **Thales / ABSA** (South Africa) · PowerCARD V4 migration: **9 services migrated for 2M accounts**, Java 17 / Spring Boot microservices, REST and gRPC/Protobuf, Kafka, Kubernetes/Helm, Visa/Mastercard certification.
+- **Erste Bank** (Hungary · Austria) · Event-driven PowerCARD integration: Oracle CDC (GoldenGate) to Kafka/Avro, wired to business consumers.
+- **FirstRand Bank** (South Africa) · Fleet fuel-card pre-authorization controls, Java 8 → 17 migration on JBoss, on-site production support.
+- **Fraud prevention** · Transactional risk rules (EMV fallback, thresholds, limits), EMV ARQC controls, and contribution to an AI-based fraud detection module.
+
+---
+
+### 🚀 Featured projects
+
+| Project | What it does | Stack |
+|---|---|---|
+| [**Incident Platform AI**](https://github.com/Mednj/incident-platform-AI) | Distributed platform that ingests production logs, groups failures into incidents and offers an AI-assisted investigation workspace | Java 17 · Spring Boot · Kafka · Avro · Schema Registry · PostgreSQL · Angular · Kubernetes |
+| [**JobWatcher**](https://github.com/Mednj/job-watcher) | Self-hosted job-alert platform for the French market, with a dashboard and per-user Telegram delivery | Python · FastAPI · SQLite · Docker Compose · GitHub Actions |
+| [**ISO 8583 Core Banking Simulator**](https://github.com/Mednj/Iso8583CoreBankingSimulator) | Simulates a core banking host that processes ISO 8583 card messages | Java · Spring Boot · jPOS |
+
+---
+
+### 🛠️ Tech stack
+
+<p>
+  <img src="https://skillicons.dev/icons?i=java,spring,python,fastapi,kafka,kubernetes,docker,aws,terraform,postgres,githubactions,jenkins,angular,ts,linux,git&perline=8" alt="Tech stack"/>
+</p>
+
+**Also:** Avro · Confluent Schema Registry · gRPC/Protobuf · Helm · Oracle (PL/SQL, GoldenGate CDC) · ISO 8583 · Visa / Mastercard · PowerCARD
+
+🌍 French · English · Arabic
