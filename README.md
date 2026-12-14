@@ -13,10 +13,10 @@ I build the quiet infrastructure behind payments: **Java services, Kafka pipelin
 For two years at **HPS** (publisher of the **PowerCARD** payment platform), I delivered client programmes for **4 banks across 5 countries**, where reliability, traceability and transaction correctness are non-negotiable. I care about the parts of a system you only notice when something breaks: service contracts, safe migrations, observability, and being able to explain exactly what happened to a transaction.
 
 ```text
-  ┌──────────┐    ┌───────────┐    ┌──────────────┐    ┌──────────────┐
-  │  card    │───▶│ ISO 8583  │───▶│ Kafka topics │───▶│  monitoring  │
-  │  swipe   │    │  switch   │    │  Avro · CDC  │    │  fraud rules │
-  └──────────┘    └───────────┘    └──────────────┘    └──────────────┘
+  +----------+     +-----------+     +--------------+     +--------------+
+  |  card    | --> | ISO 8583  | --> | Kafka topics | --> |  monitoring  |
+  |  swipe   |     |  switch   |     |  Avro + CDC  |     |  fraud rules |
+  +----------+     +-----------+     +--------------+     +--------------+
               where my work sits: the path of a card transaction
 ```
 
@@ -24,10 +24,10 @@ For two years at **HPS** (publisher of the **PowerCARD** payment platform), I de
 
 ### 💳 Experience highlights
 
-- 🇬🇧 **HSBC UK** · Real-time transaction pipeline publishing Visa and PowerCARD transactions to bank monitoring (**3,000 TPS, 5,000 concurrent users**), with Spring Cloud Stream producers secured by SASL/Kerberos.
-- 🇿🇦 **Thales / ABSA** (South Africa) · PowerCARD V4 migration: **9 services migrated for 2M accounts**, Java 17 / Spring Boot microservices, REST and gRPC/Protobuf, Kafka, Kubernetes/Helm, Visa/Mastercard certification.
-- 🇭🇺 🇦🇹 **Erste Bank** (Hungary · Austria) · Event-driven PowerCARD integration: Oracle CDC (GoldenGate) to Kafka/Avro, wired to business consumers.
-- 🇿🇦 **FirstRand Bank** (South Africa) · Fleet fuel-card pre-authorization controls, Java 8 → 17 migration on JBoss, on-site production support.
+- 🏦 **HSBC UK** · Real-time transaction pipeline publishing Visa and PowerCARD transactions to bank monitoring (**3,000 TPS, 5,000 concurrent users**), with Spring Cloud Stream producers secured by SASL/Kerberos.
+- 🏦 **Thales / ABSA** (South Africa) · PowerCARD V4 migration: **9 services migrated for 2M accounts**, Java 17 / Spring Boot microservices, REST and gRPC/Protobuf, Kafka, Kubernetes/Helm, Visa/Mastercard certification.
+- 🏦 **Erste Bank** (Hungary · Austria) · Event-driven PowerCARD integration: Oracle CDC (GoldenGate) to Kafka/Avro, wired to business consumers.
+- ⛽ **FirstRand Bank** (South Africa) · Fleet fuel-card pre-authorization controls, Java 8 → 17 migration on JBoss, on-site production support.
 - 🛡️ **Fraud prevention** · Transactional risk rules (EMV fallback, thresholds, limits), EMV ARQC controls, and contribution to an AI-based fraud detection module.
 
 <details>
