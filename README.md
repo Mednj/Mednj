@@ -43,29 +43,7 @@ For two years at **HPS** (card payments software), I delivered client programmes
 
 <p><b>🗺️ How the MCP server, Claude and Job Watcher fit together</b></p>
 
-```mermaid
-flowchart LR
-    CD["🖥️ Claude Desktop<br/>Claude Code"] -->|stdio| L["job-watcher-mcp<br/>local"]
-    CW["📱 Claude web<br/>& phone"] -->|HTTPS · OAuth 2.1| R["/mcp endpoint<br/>remote"]
-    L -->|read-only REST| JW
-    R -->|in-process| JW
-    subgraph HS ["🏠 Home server · Docker Compose · Cloudflare"]
-      JW["Job Watcher<br/>FastAPI"] --- DB[("SQLite")]
-      JW --- SC["🔎 Scanner"]
-    end
-    SC -->|scans| B["🌐 Job boards<br/>LinkedIn · HelloWork<br/>WTTJ · France Travail"]
-    JW -->|new offers| T["💬 Telegram alerts"]
-    classDef claude fill:#d97757,stroke:#d97757,color:#fff
-    classDef mcp fill:#ff6a1a,stroke:#ff6a1a,color:#fff
-    classDef app fill:#111827,stroke:#ffb020,color:#ffb020
-    classDef tg fill:#229ED9,stroke:#229ED9,color:#fff
-    classDef ext fill:#7c3aed,stroke:#7c3aed,color:#fff
-    class CD,CW claude
-    class L,R mcp
-    class JW,SC,DB app
-    class T tg
-    class B ext
-```
+<a href="https://github.com/Mednj/mcp-integration-for-job-application"><img src="assets/mcp-architecture.png" alt="Job Watcher MCP architecture: Claude apps connect to the MCP server in local (stdio) or remote (OAuth 2.1) mode, which reads the self-hosted Job Watcher app; its scanner checks job boards and Telegram sends alerts" width="100%"/></a>
 
 > **In progress · [TechPulse FR](https://github.com/Mednj/techpulse-fr)**
 > An open data platform that measures the French tech job market from permanent (CDI) job offers: which skills are rising, which companies are hiring, where the jobs are and what they pay. A medallion lakehouse (dlt, DuckDB, dbt) with skill extraction by a local Ollama model, Dagster orchestration and a bilingual FR/EN dashboard, built to run for €0.
