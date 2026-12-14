@@ -40,20 +40,16 @@ For two years at **HPS** (card payments software), I delivered client programmes
 
 ```mermaid
 flowchart LR
-    U([🧑 Me]) --> CD[🖥️ Claude Desktop<br/>Claude Code]
-    U --> CW[📱 Claude web<br/>& phone]
-    CD -->|stdio| L[job-watcher-mcp<br/>local]
-    CW -->|HTTPS · OAuth 2.1| R["/mcp endpoint<br/>remote"]
+    CD["🖥️ Claude Desktop<br/>Claude Code"] -->|stdio| L["job-watcher-mcp<br/>local"]
+    CW["📱 Claude web<br/>& phone"] -->|HTTPS · OAuth 2.1| R["/mcp endpoint<br/>remote"]
     L -->|read-only REST| JW
     R -->|in-process| JW
     subgraph HS ["🏠 Home server · Docker Compose · Cloudflare"]
-      JW[Job Watcher<br/>FastAPI]
-      SC[🔎 Scanner] --> JW
-      JW --> DB[(SQLite)]
+      JW["Job Watcher<br/>FastAPI"] --- DB[("SQLite")]
+      JW --- SC["🔎 Scanner"]
     end
-    B["🌐 Job boards<br/>LinkedIn · HelloWork · WTTJ<br/>France Travail · …"] --> SC
-    JW --> T[💬 Telegram alerts]
-    T --> U
+    SC -->|scans| B["🌐 Job boards<br/>LinkedIn · HelloWork<br/>WTTJ · France Travail"]
+    JW -->|new offers| T["💬 Telegram alerts"]
     classDef claude fill:#d97757,stroke:#d97757,color:#fff
     classDef mcp fill:#ff6a1a,stroke:#ff6a1a,color:#fff
     classDef app fill:#111827,stroke:#ffb020,color:#ffb020
