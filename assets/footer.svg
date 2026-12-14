@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-label="">
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6a1a"/>
+      <stop offset="0.5" stop-color="#ffb020"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#w)" fill-opacity="0.35" d="M0 60 C200 20 400 100 600 60 S1000 20 1200 60 V120 H0Z">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite" values="M0 60 C200 20 400 100 600 60 S1000 20 1200 60 V120 H0Z;M0 60 C200 100 400 20 600 60 S1000 100 1200 60 V120 H0Z;M0 60 C200 20 400 100 600 60 S1000 20 1200 60 V120 H0Z"/>
+  </path>
+  <path fill="url(#w)" fill-opacity="0.8" d="M0 80 C250 50 450 110 700 80 S1050 55 1200 80 V120 H0Z">
+    <animate attributeName="d" dur="6s" repeatCount="indefinite" values="M0 80 C250 50 450 110 700 80 S1050 55 1200 80 V120 H0Z;M0 80 C250 110 450 50 700 80 S1050 105 1200 80 V120 H0Z;M0 80 C250 50 450 110 700 80 S1050 55 1200 80 V120 H0Z"/>
+  </path>
+</svg>
