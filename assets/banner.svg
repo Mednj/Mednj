@@ -69,9 +69,13 @@
       <text x="80" y="224" fill="#38bdf8" clip-path="url(#type2)">&gt; Java · Spring Boot · Kafka pipelines</text>
       <text x="80" y="224" fill="#a78bfa" clip-path="url(#type3)">&gt; Payments that have to work every time</text>
     </g>
-    <text x="80" y="268" class="mono" font-size="14" fill="#6b7280">
-      <tspan>status:</tspan><tspan fill="#34d399"> ● online</tspan><tspan> · based in Lyon, France</tspan>
-    </text>
+    <text x="80" y="268" class="mono" font-size="14" fill="#6b7280">status:</text>
+    <circle cx="153" cy="263" r="9" fill="#34d399" opacity="0.25">
+      <animate attributeName="r" values="4;10;4" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0;0.5" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="153" cy="263" r="4" fill="#34d399"/>
+    <text x="164" y="268" class="mono" font-size="14" fill="#34d399">online<tspan fill="#6b7280"> · based in Lyon, France</tspan></text>
     <rect x="0" y="296" width="1200" height="4" fill="url(#fade)"/>
   </g>
 </svg>
