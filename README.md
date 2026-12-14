@@ -30,8 +30,7 @@ For two years at **HPS** (publisher of the **PowerCARD** payment platform), I de
 - ⛽ **FirstRand Bank** (South Africa) · Fleet fuel-card pre-authorization controls, Java 8 → 17 migration on JBoss, on-site production support.
 - 🛡️ **Fraud prevention** · Transactional risk rules (EMV fallback, thresholds, limits), EMV ARQC controls, and contribution to an AI-based fraud detection module.
 
-<details>
-<summary><b>🗺️ How those systems fit together</b></summary>
+<p><b>🗺️ How those systems fit together</b></p>
 
 ```mermaid
 flowchart LR
@@ -49,8 +48,6 @@ flowchart LR
     class D,F out
     class B,O src
 ```
-
-</details>
 
 ---
 
