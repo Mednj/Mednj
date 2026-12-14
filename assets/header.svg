@@ -51,10 +51,10 @@
       <circle r="4" fill="#38bdf8"><animateMotion path="M760 190 H1140" dur="2.9s" begin="1.1s" repeatCount="indefinite"/></circle>
       <circle r="4" fill="#a78bfa"><animateMotion path="M760 250 H1140" dur="3.6s" begin="0.3s" repeatCount="indefinite"/></circle>
       <g class="mono" font-size="12" fill="#9ca3af">
-        <text x="1140" y="62" text-anchor="end">visa.auth</text>
-        <text x="1140" y="122" text-anchor="end">powercard.tx</text>
-        <text x="1140" y="182" text-anchor="end">cdc.events</text>
-        <text x="1140" y="242" text-anchor="end">fraud.rules</text>
+        <text x="1140" y="62" text-anchor="end">kafka.events</text>
+        <text x="1140" y="122" text-anchor="end">mcp.tools</text>
+        <text x="1140" y="182" text-anchor="end">telegram.alerts</text>
+        <text x="1140" y="242" text-anchor="end">k8s.deploy</text>
       </g>
     </g>
 
