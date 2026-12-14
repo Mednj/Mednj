@@ -38,6 +38,13 @@ For two years at **HPS** (card payments software), I delivered client programmes
 
 ### 🚀 Featured projects
 
+> **In progress · [TechPulse FR](https://github.com/Mednj/techpulse-fr)**
+> An open data platform that measures the French tech job market from permanent (CDI) job offers: which skills are rising, which companies are hiring, where the jobs are and what they pay. A medallion lakehouse (dlt, DuckDB, dbt) with skill extraction by a local Ollama model, Dagster orchestration and a bilingual FR/EN dashboard, built to run for €0.
+
+<p><b>🗺️ TechPulse FR architecture and build status</b></p>
+
+<a href="https://github.com/Mednj/techpulse-fr"><img src="https://raw.githubusercontent.com/Mednj/techpulse-fr/main/docs/images/architecture-status.png" alt="TechPulse FR architecture: sources, ingestion, dbt transform, publishing and consumers, coloured by build status" width="100%"/></a>
+
 > **New · [Job Watcher MCP server](https://github.com/Mednj/mcp-integration-for-job-application)**
 > An [MCP](https://modelcontextprotocol.io) server that lets Claude (Desktop, Code, web or phone) query my Job Watcher app in plain language: today's offers, stats per job board and app health. Read-only tools, a local stdio mode and a remote endpoint behind OAuth 2.1, self-hosted on my home server behind Cloudflare.
 
@@ -69,6 +76,7 @@ flowchart LR
 
 | Project | What it does | Stack |
 |---|---|---|
+| [**TechPulse FR**](https://github.com/Mednj/techpulse-fr) | Open data platform for the French tech job market: skill trends, hiring companies, regions and pay from CDI offers, with tested data and a public FR/EN dashboard | Python · dlt · DuckDB · dbt · Ollama · Dagster · Evidence · Cloudflare · GitHub Actions |
 | [**Job Watcher MCP**](https://github.com/Mednj/mcp-integration-for-job-application) | MCP server giving AI agents read-only access to Job Watcher: offer search, stats, saved searches and health checks, usable locally or remotely | Python · MCP SDK · OAuth 2.1 · httpx · pytest · GitHub Actions · Cloudflare |
 | [**Incident Platform AI**](https://github.com/Mednj/incident-platform-AI) | Distributed platform that ingests production logs, groups failures into incidents and offers an AI-assisted investigation workspace | Java 17 · Spring Boot · Kafka · Avro · Schema Registry · PostgreSQL · Angular · Kubernetes |
 | [**JobWatcher**](https://github.com/Mednj/job-watcher) | Self-hosted job-alert platform for the French market, with a dashboard and per-user Telegram delivery | Python · FastAPI · SQLite · Docker Compose · GitHub Actions |
