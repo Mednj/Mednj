@@ -38,7 +38,21 @@ For two years at **HPS** (card payments software), I delivered client programmes
 
 ### 🚀 Featured projects
 
-> **New · [Job Watcher MCP server](https://github.com/Mednj/mcp-integration-for-job-application)**
+> **Flagship · [JobWatcher](https://github.com/Mednj/job-watcher)** · live at [job-watcher.yndevs.com](https://job-watcher.yndevs.com/)
+> A self-hosted, multi-user job-alert platform for the French market, built to be **first to apply, never miss an offer, and never fail silently**. It scans LinkedIn, JobTeaser, HelloWork, Welcome to the Jungle, France Travail and 28 company career sites, matches titles with synonyms and cross-board dedupe, and pushes each match to the user's own Telegram bot within seconds.
+>
+> - ⚡ **Speed:** one shared, rate-limit-aware LinkedIn query serves every user's searches, so each search refreshes about every minute; adaptive pacing backs off on HTTP 429 instead of getting banned.
+> - 🔎 **Observability:** every check of every board is logged (result, latency, error) and browsable in an admin Monitoring page.
+> - 📟 **On-call:** if scanning stops or a major board fails for 10 minutes, my phone is paged through ntfy; known faults self-heal (worker restart, headless Chromium recycle).
+> - 🤖 **AI incident diagnosis:** each incident triggers one Claude Haiku call with a compact evidence bundle and a runbook; the probable cause and fix land on my phone a minute after the page, capped at 20 calls a day.
+> - 🧩 **MCP server:** Claude (desktop, web or phone) can query offers, stats and app health through an OAuth 2.1 MCP endpoint.
+> - 🚢 **CI/CD:** GitHub Actions with a self-hosted runner: tested, promoted through dev, test, pre-prod and main, and deployed with backup and rollback images **about 4 minutes after a merge**.
+
+<p><b>🗺️ JobWatcher end to end: scanning, matching, alerts, paging, Claude diagnosis, MCP and the release path</b></p>
+
+<a href="https://github.com/Mednj/job-watcher#end-to-end-architecture"><img src="assets/jobwatcher-architecture.png" alt="JobWatcher end-to-end architecture: job boards feed the scanner, matching and a durable alert queue to Telegram; check history feeds a health monitor, on-call pager to ntfy and a Claude diagnosis agent; a FastAPI dashboard and MCP endpoint behind Cloudflare; GitHub Actions deploys in about 4 minutes" width="100%"/></a>
+
+> **Companion · [Job Watcher MCP server](https://github.com/Mednj/mcp-integration-for-job-application)**
 > An [MCP](https://modelcontextprotocol.io) server that lets Claude (Desktop, Code, web or phone) query my Job Watcher app in plain language: today's offers, stats per job board and app health. Read-only tools, a local stdio mode and a remote endpoint behind OAuth 2.1, self-hosted on my home server behind Cloudflare.
 
 <p><b>🗺️ How the MCP server, Claude and Job Watcher fit together</b></p>
@@ -54,10 +68,10 @@ For two years at **HPS** (card payments software), I delivered client programmes
 
 | Project | What it does | Stack |
 |---|---|---|
+| [**JobWatcher**](https://github.com/Mednj/job-watcher) | Multi-user job-alert platform for France: rate-limit-aware scanning of 30+ boards, smart matching, Telegram alerts in seconds, per-check logs, phone paging and Claude-written incident diagnosis | Python · FastAPI · SQLite · Playwright/CDP · Claude API · ntfy · Docker Compose · GitHub Actions |
 | [**Job Watcher MCP**](https://github.com/Mednj/mcp-integration-for-job-application) | MCP server giving AI agents read-only access to Job Watcher: offer search, stats, saved searches and health checks, usable locally or remotely | Python · MCP SDK · OAuth 2.1 · httpx · pytest · GitHub Actions · Cloudflare |
 | [**TechPulse FR**](https://github.com/Mednj/techpulse-fr) | Open data platform for the French tech job market: skill trends, hiring companies, regions and pay from CDI offers, with tested data and a public FR/EN dashboard | Python · dlt · DuckDB · dbt · Ollama · Dagster · Evidence · Cloudflare · GitHub Actions |
 | [**Incident Platform AI**](https://github.com/Mednj/incident-platform-AI) | Distributed platform that ingests production logs, groups failures into incidents and offers an AI-assisted investigation workspace | Java 17 · Spring Boot · Kafka · Avro · Schema Registry · PostgreSQL · Angular · Kubernetes |
-| [**JobWatcher**](https://github.com/Mednj/job-watcher) | Self-hosted job-alert platform for the French market, with a dashboard and per-user Telegram delivery | Python · FastAPI · SQLite · Docker Compose · GitHub Actions |
 | [**ISO 8583 Core Banking Simulator**](https://github.com/Mednj/Iso8583CoreBankingSimulator) | Simulates a core banking host that processes ISO 8583 card messages | Java · Spring Boot · jPOS |
 
 ---
