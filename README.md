@@ -50,7 +50,7 @@ For two years at **HPS** (card payments software), I delivered client programmes
 
 <p><b>🗺️ JobWatcher end to end: scanning, matching, alerts, paging, Claude diagnosis, MCP and the release path</b></p>
 
-<a href="https://github.com/Mednj/job-watcher#end-to-end-architecture"><img src="assets/jobwatcher-architecture.png" alt="JobWatcher end-to-end architecture: job boards feed the scanner, matching and a durable alert queue to Telegram; check history feeds a health monitor, on-call pager to ntfy and a Claude diagnosis agent; a FastAPI dashboard and MCP endpoint behind Cloudflare; GitHub Actions deploys in about 4 minutes" width="100%"/></a>
+<a href="https://github.com/Mednj/job-watcher#end-to-end-architecture"><img src="assets/jobwatcher-architecture.webp" alt="JobWatcher end-to-end architecture: job boards feed the scanner, matching and a durable alert queue to Telegram; check history feeds a health monitor, on-call pager to ntfy and a Claude diagnosis agent; a FastAPI dashboard and MCP endpoint behind Cloudflare; GitHub Actions deploys in about 4 minutes" width="100%"/></a>
 
 > **Companion · [Job Watcher MCP server](https://github.com/Mednj/mcp-integration-for-job-application)**
 > An [MCP](https://modelcontextprotocol.io) server that lets Claude (Desktop, Code, web or phone) query my Job Watcher app in plain language: today's offers, stats per job board and app health. Read-only tools, a local stdio mode and a remote endpoint behind OAuth 2.1, self-hosted on my home server behind Cloudflare.
