@@ -48,16 +48,27 @@ For two years at **HPS** (card payments software), I delivered client programmes
 > - 🧩 **MCP server:** Claude (desktop, web or phone) can query offers, stats and app health through an OAuth 2.1 MCP endpoint.
 > - 🚢 **CI/CD:** GitHub Actions with a self-hosted runner: tested, promoted through dev, test, pre-prod and main, and deployed with backup and rollback images **about 4 minutes after a merge**.
 
-<p><b>🗺️ JobWatcher end to end: scanning, matching, alerts, paging, Claude diagnosis, MCP and the release path</b></p>
+<p><b>🗺️ JobWatcher end to end: scanning, matching, alerts, paging, Claude diagnosis, application replies, MCP and the release path</b></p>
 
-<a href="https://github.com/Mednj/job-watcher#end-to-end-architecture"><img src="assets/jobwatcher-architecture.webp" alt="JobWatcher end-to-end architecture: job boards feed the scanner, matching and a durable alert queue to Telegram; check history feeds a health monitor, on-call pager to ntfy and a Claude diagnosis agent; a FastAPI dashboard and MCP endpoint behind Cloudflare; GitHub Actions deploys in about 4 minutes" width="100%"/></a>
+<a href="https://github.com/Mednj/job-watcher#end-to-end-architecture"><img src="assets/jobwatcher-end-to-end.png" alt="JobWatcher end-to-end architecture: job boards feed the scanner, matching and a durable alert queue to Telegram; check history feeds a health monitor, on-call pager to ntfy and a Claude diagnosis agent; an n8n workflow reads application replies from Gmail; a FastAPI dashboard and MCP endpoint behind Cloudflare; GitHub Actions deploys in about 4 minutes" width="100%"/></a>
 
 > **Companion · [Job Watcher MCP server](https://github.com/Mednj/mcp-integration-for-job-application)**
 > An [MCP](https://modelcontextprotocol.io) server that lets Claude (Desktop, Code, web or phone) query my Job Watcher app in plain language: today's offers, stats per job board and app health. Read-only tools, a local stdio mode and a remote endpoint behind OAuth 2.1, self-hosted on my home server behind Cloudflare.
 
 <p><b>🗺️ How the MCP server, Claude and Job Watcher fit together</b></p>
 
-<a href="https://github.com/Mednj/mcp-integration-for-job-application"><img src="assets/mcp-architecture.png" alt="Job Watcher MCP architecture: Claude apps connect to the MCP server in local (stdio) or remote (OAuth 2.1) mode, which reads the self-hosted Job Watcher app; its scanner checks job boards and Telegram sends alerts" width="100%"/></a>
+<a href="https://github.com/Mednj/mcp-integration-for-job-application"><img src="assets/jobwatcher-deployment.png" alt="Job Watcher MCP architecture: Claude apps connect to the MCP server in local (stdio) or remote (OAuth 2.1) mode, which reads the self-hosted Job Watcher app; its scanner checks job boards, Telegram sends alerts and an n8n workflow reads replies from Gmail" width="100%"/></a>
+
+> **Automation · [Gmail to Job Watcher with n8n](https://github.com/Mednj/n8n-gmail-job-watcher)**
+> An n8n workflow that reads recruiters' replies and keeps my application tracker up to date. Claude Haiku says what an email means, plain code matches it to the right application, and only a clear rejection changes a status. Interviews, offers and doubtful cases go to Telegram for me to decide.
+>
+> - 🧪 **Tested in a real n8n:** every change is released, repeated and rolled back in a throwaway n8n before it can go live.
+> - 🚢 **Same release path as JobWatcher:** merged into dev, promoted to main, then published on my home server, with the previous version put back if anything fails.
+> - 🔐 **Limited access:** a revocable key that can only list applications and change their status.
+
+<p><b>🗺️ From a recruiter's email to an updated application</b></p>
+
+<a href="https://github.com/Mednj/n8n-gmail-job-watcher#how-it-works"><img src="assets/n8n-replies-workflow.png" alt="n8n workflow: Gmail replies are filtered, read by Claude Haiku and matched with tracked applications; a clear rejection updates the status, anything else asks on Telegram" width="100%"/></a>
 
 > **In progress · [TechPulse FR](https://github.com/Mednj/techpulse-fr)**
 > An open data platform that measures the French tech job market from permanent (CDI) job offers: which skills are rising, which companies are hiring, where the jobs are and what they pay. A medallion lakehouse (dlt, DuckDB, dbt) with skill extraction by a local Ollama model, Dagster orchestration and a bilingual FR/EN dashboard, built to run for €0.
@@ -70,6 +81,7 @@ For two years at **HPS** (card payments software), I delivered client programmes
 |---|---|---|
 | [**JobWatcher**](https://github.com/Mednj/job-watcher) | Multi-user job-alert platform for France: rate-limit-aware scanning of 30+ boards, smart matching, Telegram alerts in seconds, per-check logs, phone paging and Claude-written incident diagnosis | Python · FastAPI · SQLite · Playwright/CDP · Claude API · ntfy · Docker Compose · GitHub Actions |
 | [**Job Watcher MCP**](https://github.com/Mednj/mcp-integration-for-job-application) | MCP server giving AI agents read-only access to Job Watcher: offer search, stats, saved searches and health checks, usable locally or remotely | Python · MCP SDK · OAuth 2.1 · httpx · pytest · GitHub Actions · Cloudflare |
+| [**Gmail to Job Watcher**](https://github.com/Mednj/n8n-gmail-job-watcher) | n8n workflow that reads recruiters' replies with Claude, matches them to tracked applications and records clear rejections; everything else is asked on Telegram | n8n · JavaScript · Claude API · Gmail (IMAP) · Telegram · Docker · GitHub Actions |
 | [**TechPulse FR**](https://github.com/Mednj/techpulse-fr) | Open data platform for the French tech job market: skill trends, hiring companies, regions and pay from CDI offers, with tested data and a public FR/EN dashboard | Python · dlt · DuckDB · dbt · Ollama · Dagster · Evidence · Cloudflare · GitHub Actions |
 | [**Incident Platform AI**](https://github.com/Mednj/incident-platform-AI) | Distributed platform that ingests production logs, groups failures into incidents and offers an AI-assisted investigation workspace | Java 17 · Spring Boot · Kafka · Avro · Schema Registry · PostgreSQL · Angular · Kubernetes |
 | [**ISO 8583 Core Banking Simulator**](https://github.com/Mednj/Iso8583CoreBankingSimulator) | Simulates a core banking host that processes ISO 8583 card messages | Java · Spring Boot · jPOS |
