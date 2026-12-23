@@ -50,14 +50,14 @@ For two years at **HPS** (card payments software), I delivered client programmes
 
 <p><b>🗺️ JobWatcher end to end: scanning, matching, alerts, paging, Claude diagnosis, application replies, MCP and the release path</b></p>
 
-<a href="https://github.com/Mednj/job-watcher#end-to-end-architecture"><img src="assets/jobwatcher-end-to-end.png" alt="JobWatcher end-to-end architecture: job boards feed the scanner, matching and a durable alert queue to Telegram; check history feeds a health monitor, on-call pager to ntfy and a Claude diagnosis agent; an n8n workflow reads application replies from Gmail; a FastAPI dashboard and MCP endpoint behind Cloudflare; GitHub Actions deploys in about 4 minutes" width="100%"/></a>
+<a href="https://github.com/Mednj/job-watcher#end-to-end-architecture"><img src="assets/jobwatcher-end-to-end.webp" alt="JobWatcher end-to-end architecture: job boards feed the scanner, matching and a durable alert queue to Telegram; check history feeds a health monitor, on-call pager to ntfy and a Claude diagnosis agent; an n8n workflow reads application replies from Gmail; a FastAPI dashboard and MCP endpoint behind Cloudflare; GitHub Actions deploys in about 4 minutes" width="100%"/></a>
 
 > **Companion · [Job Watcher MCP server](https://github.com/Mednj/mcp-integration-for-job-application)**
 > An [MCP](https://modelcontextprotocol.io) server that lets Claude (Desktop, Code, web or phone) query my Job Watcher app in plain language: today's offers, stats per job board and app health. Read-only tools, a local stdio mode and a remote endpoint behind OAuth 2.1, self-hosted on my home server behind Cloudflare.
 
 <p><b>🗺️ How the MCP server, Claude and Job Watcher fit together</b></p>
 
-<a href="https://github.com/Mednj/mcp-integration-for-job-application"><img src="assets/jobwatcher-deployment.png" alt="Job Watcher MCP architecture: Claude apps connect to the MCP server in local (stdio) or remote (OAuth 2.1) mode, which reads the self-hosted Job Watcher app; its scanner checks job boards, Telegram sends alerts and an n8n workflow reads replies from Gmail" width="100%"/></a>
+<a href="https://github.com/Mednj/mcp-integration-for-job-application"><img src="assets/jobwatcher-deployment.webp" alt="Job Watcher MCP architecture: Claude apps connect to the MCP server in local (stdio) or remote (OAuth 2.1) mode, which reads the self-hosted Job Watcher app; its scanner checks job boards, Telegram sends alerts and an n8n workflow reads replies from Gmail" width="100%"/></a>
 
 > **Automation · [Gmail to Job Watcher with n8n](https://github.com/Mednj/n8n-gmail-job-watcher)**
 > An n8n workflow that reads recruiters' replies and keeps my application tracker up to date. Claude Haiku says what an email means, plain code matches it to the right application, and only a clear rejection changes a status. Interviews, offers and doubtful cases go to Telegram for me to decide.
@@ -68,7 +68,7 @@ For two years at **HPS** (card payments software), I delivered client programmes
 
 <p><b>🗺️ From a recruiter's email to an updated application</b></p>
 
-<a href="https://github.com/Mednj/n8n-gmail-job-watcher#how-it-works"><img src="assets/n8n-replies-workflow.png" alt="n8n workflow: Gmail replies are filtered, read by Claude Haiku and matched with tracked applications; a clear rejection updates the status, anything else asks on Telegram" width="100%"/></a>
+<a href="https://github.com/Mednj/n8n-gmail-job-watcher#how-it-works"><img src="assets/n8n-replies-workflow.webp" alt="n8n workflow: Gmail replies are filtered, read by Claude Haiku and matched with tracked applications; a clear rejection updates the status, anything else asks on Telegram" width="100%"/></a>
 
 > **In progress · [TechPulse FR](https://github.com/Mednj/techpulse-fr)**
 > An open data platform that measures the French tech job market from permanent (CDI) job offers: which skills are rising, which companies are hiring, where the jobs are and what they pay. A medallion lakehouse (dlt, DuckDB, dbt) with skill extraction by a local Ollama model, Dagster orchestration and a bilingual FR/EN dashboard, built to run for €0.
