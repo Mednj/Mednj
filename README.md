@@ -52,6 +52,18 @@ For two years at **HPS** (card payments software), I delivered client programmes
 
 <a href="https://github.com/Mednj/job-watcher#end-to-end-architecture"><img src="assets/jobwatcher-end-to-end.webp" alt="JobWatcher end-to-end architecture: job boards feed the scanner, matching and a durable alert queue to Telegram; check history feeds a health monitor, on-call pager to ntfy and a Claude diagnosis agent; an n8n workflow reads application replies from Gmail; a FastAPI dashboard and MCP endpoint behind Cloudflare; GitHub Actions deploys in about 4 minutes" width="100%"/></a>
 
+> **AI × payments · [Agent Pay Guard](https://github.com/Mednj/agent-pay-guard)**
+> An AI agent that can shop, and the payment control layer that decides whether it may. Claude proposes a purchase through MCP, I approve a maximum price, and a Java authorization layer with no AI in it checks every rule and pays. Test money only.
+>
+> - 🛡️ **Built for a tricked AI:** the agent has no payment key. An attack suite plays 19 attacks in CI, from hidden instructions on a shop page to forged prices and replayed requests.
+> - 💳 **Real payment mechanics:** limits, velocity and merchant categories, a payment switch with failover, ISO 8583 messages with reversals, and the Stripe sandbox.
+> - ⏳ **Approve now, buy later:** the Guard watches the price and buys within the approval, with stricter limits when nobody is present.
+> - 🎮 **Real offers:** it can follow the PS5 deals found by my [PS5 Deal Watcher](https://github.com/Mednj/ps5-deal-watcher).
+
+<p><b>🗺️ From the agent's proposal to an authorized payment</b></p>
+
+<a href="https://github.com/Mednj/agent-pay-guard"><img src="assets/agent-pay-guard-architecture.webp" alt="Agent Pay Guard architecture: an untrusted AI agent proposes through an MCP server, the user approves a maximum, the Payment Guard authorizes with no AI, and a payment switch pays through the Stripe sandbox or an ISO 8583 test card host" width="100%"/></a>
+
 > **Companion · [Job Watcher MCP server](https://github.com/Mednj/mcp-integration-for-job-application)**
 > An [MCP](https://modelcontextprotocol.io) server that lets Claude (Desktop, Code, web or phone) query my Job Watcher app in plain language: today's offers, stats per job board and app health. Read-only tools, a local stdio mode and a remote endpoint behind OAuth 2.1, self-hosted on my home server behind Cloudflare.
 
@@ -80,6 +92,7 @@ For two years at **HPS** (card payments software), I delivered client programmes
 | Project | What it does | Stack |
 |---|---|---|
 | [**JobWatcher**](https://github.com/Mednj/job-watcher) | Multi-user job-alert platform for France: rate-limit-aware scanning of 30+ boards, smart matching, Telegram alerts in seconds, per-check logs, phone paging and Claude-written incident diagnosis | Python · FastAPI · SQLite · Playwright/CDP · Claude API · ntfy · Docker Compose · GitHub Actions |
+| [**Agent Pay Guard**](https://github.com/Mednj/agent-pay-guard) | Payment control layer for AI agents: human approval, signed mandates, layered limits, payment switch, ISO 8583 reversals and an attack suite, with test money only | Java 17 · Python · MCP · ISO 8583 · Stripe sandbox · Ed25519/ECDSA · GitHub Actions |
 | [**Job Watcher MCP**](https://github.com/Mednj/mcp-integration-for-job-application) | MCP server giving AI agents read-only access to Job Watcher: offer search, stats, saved searches and health checks, usable locally or remotely | Python · MCP SDK · OAuth 2.1 · httpx · pytest · GitHub Actions · Cloudflare |
 | [**Gmail to Job Watcher**](https://github.com/Mednj/n8n-gmail-job-watcher) | n8n workflow that reads recruiters' replies with Claude, matches them to tracked applications and records clear rejections; everything else is asked on Telegram | n8n · JavaScript · Claude API · Gmail (IMAP) · Telegram · Docker · GitHub Actions |
 | [**TechPulse FR**](https://github.com/Mednj/techpulse-fr) | Open data platform for the French tech job market: skill trends, hiring companies, regions and pay from CDI offers, with tested data and a public FR/EN dashboard | Python · dlt · DuckDB · dbt · Ollama · Dagster · Evidence · Cloudflare · GitHub Actions |
