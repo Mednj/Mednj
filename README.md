@@ -26,6 +26,16 @@ Two years at **HPS** took me through banking client programmes, platform migrati
 
 ### 🚀 Projects
 
+> **[Agent Factory](https://github.com/Mednj/agent-factory)**
+>
+> A local AI-agent orchestration dashboard that turns Claude Code sessions into a living pixel-art office. Manage agents across projects, monitor their work in real time, approve actions, organize tasks and review code changes.
+>
+> [🏢 Explore the project & demo](https://github.com/Mednj/agent-factory#try-it) · [💻 View the code](https://github.com/Mednj/agent-factory)
+
+<p align="center">
+  <a href="https://github.com/Mednj/agent-factory"><img src="https://raw.githubusercontent.com/Mednj/agent-factory/main/docs/building.png" alt="Agent Factory demo: a pixel-art building with a CEO office, project floors and Claude Code agents working at their desks" width="95%"/></a>
+</p>
+
 > **[Agent Pay Guard](https://github.com/Mednj/agent-pay-guard)**
 >
 > Controls an AI agent’s purchases using your approved budget. You approve a maximum, and Java payment rules check the request. **Demonstration with test money.**
@@ -109,6 +119,7 @@ Client programmes delivered as an **HPS engineer**:
 
 | Project | Stack |
 |---|---|
+| [**Agent Factory**](https://github.com/Mednj/agent-factory) | Node.js · JavaScript · Claude Code · MCP · Git worktrees · GitHub Actions |
 | [**Agent Pay Guard**](https://github.com/Mednj/agent-pay-guard) | Java 17 · Python · MCP · ISO 8583 · Stripe sandbox · Ed25519/ECDSA · GitHub Actions |
 | [**Incident Platform**](https://github.com/Mednj/incident-platform-AI) | Java 17 · Spring Boot · Kafka · Avro · Schema Registry · PostgreSQL · Angular · Kubernetes |
 | [**JobWatcher**](https://github.com/Mednj/job-watcher) | Python · FastAPI · SQLite · Playwright/CDP · Claude API · ntfy · Docker Compose · GitHub Actions |
