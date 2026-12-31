@@ -55,10 +55,10 @@ For two years at **HPS** (card payments software), I delivered client programmes
 > **AI × payments · [Agent Pay Guard](https://github.com/Mednj/agent-pay-guard)**
 > An AI agent that can shop, and the payment control layer that decides whether it may. Claude proposes a purchase through MCP, I approve a maximum price, and a Java authorization layer with no AI in it checks every rule and pays. Test money only.
 >
-> - 🛡️ **Built for a tricked AI:** the agent has no payment key. An attack suite plays 19 attacks in CI, from hidden instructions on a shop page to forged prices and replayed requests.
+> - 🛡️ **Built for a tricked AI:** the agent has no payment key. An attack suite plays 26 attacks in CI, from hidden instructions on a shop page to forged prices and replayed requests.
 > - 💳 **Real payment mechanics:** limits, velocity and merchant categories, a payment switch with failover, ISO 8583 messages with reversals, and the Stripe sandbox.
 > - ⏳ **Approve now, buy later:** the Guard watches the price and buys within the approval, with stricter limits when nobody is present.
-> - 🎮 **Real offers:** it can follow the PS5 deals found by my [PS5 Deal Watcher](https://github.com/Mednj/ps5-deal-watcher).
+> - 🎮 **Real offers:** it works with the current deals found by my [Deals Watcher](https://github.com/Mednj/deals-watcher).
 
 <p><b>🗺️ From the agent's proposal to an authorized payment</b></p>
 
