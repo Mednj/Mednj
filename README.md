@@ -40,7 +40,7 @@ Client programmes delivered as an **HPS engineer**:
 
 ### 🚀 Featured projects
 
-> **Flagship · [Agent Pay Guard](https://github.com/Mednj/agent-pay-guard)**
+> **[Agent Pay Guard](https://github.com/Mednj/agent-pay-guard)**
 >
 > An AI agent proposes a purchase; a human approves a maximum; a Java authorization layer applies the payment rules. **Sandbox demonstration, test money only.**
 >
